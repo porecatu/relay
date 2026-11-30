@@ -39,7 +39,7 @@ serde = { version = "=1.0.229", features = ["derive"] }
 subtle = "=2.6.1"
 tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
 tokio-util = "=0.7.20"
-toml = "=1.2.1"
+toml = "=1.2.3"
 tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", features = ["json", "env-filter", "fmt"] }
 # Same version `axum` resolves; used only to recognise its capacity error.
