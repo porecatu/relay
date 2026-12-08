@@ -28,7 +28,7 @@ blake2 = "=0.10.6"
 bytes = "=1.12.2"
 ed25519-dalek = "=3.0.0"
 getrandom = "=0.4.3"
-ipnet = "=2.12.2"
+ipnet = "=2.12.3"
 # Pinned to a commit of the protocol's main branch until the crate is published
 # with a version; then switch to an exact version. A local checkout next to
 # this repository can override it through `.cargo/config.toml` (gitignored).
