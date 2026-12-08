@@ -20,12 +20,23 @@ use std::time::{Duration, SystemTime};
 
 use rustls::ServerConfig;
 use rustls::SupportedProtocolVersion;
-use rustls::crypto::ring::default_provider;
+use rustls::crypto::CryptoProvider;
 use rustls::pki_types::pem::{self, PemObject as _};
 use rustls::pki_types::{CertificateDer, PrivateKeyDer};
 use tokio::time::{self, Instant, MissedTickBehavior};
 
 use crate::config::{TlsSettings, TlsVersion};
+
+/// The `ring` crypto provider (ADR-0004).
+///
+/// rustls 0.23.48 deprecated `ring::default_provider` because `ring` has no
+/// post-quantum key exchange. ADR-0004 fixes `ring` as the provider and a
+/// provider change needs a new ADR, so the deprecation is allowed here, in
+/// the only place that names the provider.
+#[allow(deprecated)]
+fn ring_provider() -> CryptoProvider {
+    rustls::crypto::ring::default_provider()
+}
 
 /// The only ALPN protocol offered: WebSocket runs over HTTP/1.1.
 const ALPN_HTTP_1_1: &[u8] = b"http/1.1";
@@ -157,7 +168,7 @@ pub fn build_server_config(
         TlsVersion::V1_3 => &[&rustls::version::TLS13],
         TlsVersion::V1_2 => &[&rustls::version::TLS12, &rustls::version::TLS13],
     };
-    let mut config = ServerConfig::builder_with_provider(Arc::new(default_provider()))
+    let mut config = ServerConfig::builder_with_provider(Arc::new(ring_provider()))
         .with_protocol_versions(versions)
         .map_err(TlsError::Protocol)?
         .with_no_client_auth()
@@ -350,7 +361,7 @@ mod tests {
         for der in CertificateDer::pem_slice_iter(cert_pem.as_bytes()) {
             roots.add(der.unwrap()).unwrap();
         }
-        let mut client_config = ClientConfig::builder_with_provider(Arc::new(default_provider()))
+        let mut client_config = ClientConfig::builder_with_provider(Arc::new(ring_provider()))
             .with_protocol_versions(client_versions)?
             .with_root_certificates(roots)
             .with_no_client_auth();

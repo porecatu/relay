@@ -161,6 +161,8 @@ impl Drop for TlsServer {
     }
 }
 
+// `ring` stays the provider (ADR-0004); see `ring_provider` in src/tls.rs.
+#[allow(deprecated)]
 fn client_config(trusted_pem: &str) -> Arc<ClientConfig> {
     let mut roots = RootCertStore::empty();
     for der in CertificateDer::pem_slice_iter(trusted_pem.as_bytes()) {

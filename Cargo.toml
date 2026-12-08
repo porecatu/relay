@@ -34,7 +34,7 @@ ipnet = "=2.12.2"
 # this repository can override it through `.cargo/config.toml` (gitignored).
 # The exact `version` next to `rev` keeps cargo-deny from seeing a wildcard.
 porecatu-protocol = { version = "=0.1.0", git = "https://github.com/porecatu/protocol", rev = "76174dae340c4ea95c64c14506c553dd48e7711d", default-features = false }
-rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std", "tls12"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 subtle = "=2.6.1"
 tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
