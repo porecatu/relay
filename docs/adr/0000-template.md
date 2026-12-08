@@ -11,6 +11,7 @@
 | [0005](0005-empacotamento-binario-e-docker.md) | Empacotamento: binário estático e imagem de contêiner | Aceito |
 | [0006](0006-licenca-gpl.md) | Licenciamento sob GPL-3.0-or-later | Aceito |
 | [0007](0007-toolchain-pinada.md) | Toolchain Rust pinada e disciplina de dependências | Aceito |
+| [0008](0008-provedor-criptografico-aws-lc-rs.md) | Provedor criptográfico do TLS: `aws-lc-rs` no lugar de `ring` | Proposto |
 
 ## Convenção
 
