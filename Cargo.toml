@@ -27,7 +27,7 @@ base64 = "=0.23.1"
 blake2 = "=0.10.6"
 bytes = "=1.12.2"
 ed25519-dalek = "=3.0.0"
-getrandom = "=0.4.3"
+getrandom = "=0.4.4"
 ipnet = "=2.12.3"
 # Pinned to a commit of the protocol's main branch until the crate is published
 # with a version; then switch to an exact version. A local checkout next to
